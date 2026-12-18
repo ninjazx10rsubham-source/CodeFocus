@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeFocus — Gamified Focus &amp; Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">CF</span>
+        <div>
+          <h1>CodeFocus</h1>
+          <p>Focus Timer &amp; Habit RPG</p>
+        </div>
+      </div>
+
+      <div class="xp-card" aria-label="Player level and XP">
+        <div class="xp-top">
+          <span class="level-badge" id="levelBadge">LVL 1 · Apprentice</span>
+          <span class="xp-text" id="xpText">0 / 100 XP</span>
+        </div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xpFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel timer-panel">
+        <div class="mode-tabs" role="group" aria-label="Timer modes">
+          <button type="button" class="mode-btn active" data-mode="focus" data-mins="25">Focus 25m</button>
+          <button type="button" class="mode-btn" data-mode="short" data-mins="5">Short 5m</button>
+          <button type="button" class="mode-btn" data-mode="long" data-mins="15">Long 15m</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring" width="220" height="220" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="94" />
+            <circle class="ring-fg" id="ringProgress" cx="110" cy="110" r="94" />
+          </svg>
+          <div class="timer-center">
+            <div class="time-display" id="timeDisplay">25:00</div>
+            <div class="mode-label" id="modeLabel">Deep Focus (+40 XP)</div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn btn-primary" id="startPauseBtn">Start Focus</button>
+          <button type="button" class="btn btn-ghost" id="resetTimerBtn">Reset</button>
+        </div>
+
+        <div class="sound-row">
+          <label for="ambientSelect">Ambient Audio:</label>
+          <select id="ambientSelect">
+            <option value="off">Off</option>
+            <option value="pink">Soft Rain (Pink Noise)</option>
+            <option value="brown">Deep Hum (Brown Noise)</option>
+          </select>
+        </div>
+
+        <div class="mini-stats">
+          <div class="stat-box">
+            <span class="stat-num" id="sessionsDone">0</span>
+            <span class="stat-lbl">Sessions</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="focusMinutes">0m</span>
+            <span class="stat-lbl">Focused</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel habits-panel">
+        <div class="panel-head">
+          <h2>Daily Quests (Habits)</h2>
+          <span class="muted">+15 XP per quest</span>
+        </div>
+
+        <form class="habit-form" id="habitForm">
+          <input type="text" id="habitInput" required maxlength="50" placeholder="Add a daily habit (e.g., Solve 2 LeetCode)..." />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+
+        <ul class="habit-list" id="habitList"></ul>
+
+        <div class="heatmap-section">
+          <div class="panel-head">
+            <h3>28-Day Activity Heatmap</h3>
+            <span class="muted" id="streakSummary">Today: 0 actions</span>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid" aria-label="28 day activity heatmap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
